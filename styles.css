@@ -132,3 +132,6 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
   .deck-bar .btn { width: 100%; text-align: center; }
 }
 .cv-row p b { color: var(--ink); font-weight: 600; }
+.deck-img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
+/* transparent layer over the slide so right-click / long-press doesn't reach the image */
+.deck-frame::after { content: ""; position: absolute; inset: 0; }

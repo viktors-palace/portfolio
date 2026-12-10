@@ -5,6 +5,7 @@
   var total = parseInt(v.dataset.total, 10);
   var base = v.dataset.base;
   var img = v.querySelector('.deck-img');
+  var frame = v.querySelector('.deck-frame');
   var counter = v.querySelector('.deck-count');
   var prev = v.querySelector('.deck-prev');
   var next = v.querySelector('.deck-next');
@@ -36,16 +37,15 @@
     if (e.key === 'ArrowRight') show(i + 1);
   });
   var x0 = null;
-  img.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  img.addEventListener('touchend', function (e) {
+  frame.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener('touchend', function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0;
     if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
     x0 = null;
   });
-  var dl = document.getElementById('deck-download');
-  if (dl) dl.addEventListener('click', function () {
-    window.dataLayer.push({ event: 'deck_download', deck_name: 'kosac' });
-  });
+  // Block right-click "Save image", dragging and long-press saving on the slides
+  v.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  v.addEventListener('dragstart', function (e) { e.preventDefault(); });
   show(1);
 })();
