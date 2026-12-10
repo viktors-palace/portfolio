@@ -1,0 +1,51 @@
+// KOSAC deck slide viewer: arrows, keyboard, swipe. Pushes GA/GTM events to dataLayer.
+(function () {
+  var v = document.getElementById('deck');
+  if (!v) return;
+  var total = parseInt(v.dataset.total, 10);
+  var base = v.dataset.base;
+  var img = v.querySelector('.deck-img');
+  var counter = v.querySelector('.deck-count');
+  var prev = v.querySelector('.deck-prev');
+  var next = v.querySelector('.deck-next');
+  var i = 1;
+  var seen = {1: true};
+  window.dataLayer = window.dataLayer || [];
+
+  function src(n) { return base + 's-' + (n < 10 ? '0' + n : n) + '.jpg'; }
+  function show(n) {
+    if (n < 1 || n > total) return;
+    i = n;
+    img.src = src(i);
+    img.alt = img.dataset.altPrefix + ' ' + i;
+    counter.textContent = i + ' / ' + total;
+    prev.disabled = i === 1;
+    next.disabled = i === total;
+    if (!seen[i]) {
+      seen[i] = true;
+      window.dataLayer.push({ event: 'deck_slide_view', slide_number: i, deck_name: 'kosac' });
+      if (i === total) window.dataLayer.push({ event: 'deck_complete', deck_name: 'kosac' });
+    }
+    // preload the next slide
+    if (i < total) { var p = new Image(); p.src = src(i + 1); }
+  }
+  prev.addEventListener('click', function () { show(i - 1); });
+  next.addEventListener('click', function () { show(i + 1); });
+  v.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+  var x0 = null;
+  img.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+    x0 = null;
+  });
+  var dl = document.getElementById('deck-download');
+  if (dl) dl.addEventListener('click', function () {
+    window.dataLayer.push({ event: 'deck_download', deck_name: 'kosac' });
+  });
+  show(1);
+})();
