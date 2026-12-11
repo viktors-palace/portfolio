@@ -135,3 +135,16 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 .deck-img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }
 /* transparent layer over the slide so right-click / long-press doesn't reach the image */
 .deck-frame::after { content: ""; position: absolute; inset: 0; }
+
+/* Language chooser (site entry page) */
+.chooser { display: grid; place-items: center; padding: 24px; }
+.chooser-page { justify-content: center; }
+.chooser-box { width: 100%; max-width: 560px; text-align: center; }
+.chooser-box h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); line-height: 1.25; letter-spacing: -0.02em; margin: 14px 0 36px; }
+.chooser-box h1 span { color: var(--muted); font-weight: 500; font-size: 0.75em; word-break: keep-all; }
+.chooser-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.chooser-option { display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px 18px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.chooser-option:hover { border-color: var(--accent); transform: translateY(-2px); }
+.chooser-option strong { display: block; font-size: 1.35rem; margin-bottom: 4px; }
+.chooser-option span { color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 480px) { .chooser-options { grid-template-columns: 1fr; } }
