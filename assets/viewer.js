@@ -1,4 +1,4 @@
-// KOSAC deck slide viewer: arrows, keyboard, swipe. Pushes GA/GTM events to dataLayer.
+// KOSAC deck slide viewer: arrows, keyboard, swipe. Sends GA4 events with gtag().
 (function () {
   var v = document.getElementById('deck');
   if (!v) return;
@@ -11,7 +11,7 @@
   var next = v.querySelector('.deck-next');
   var i = 1;
   var seen = {1: true};
-  window.dataLayer = window.dataLayer || [];
+  function track(name, params) { if (typeof gtag === 'function') gtag('event', name, params); }
 
   function src(n) { return base + 's-' + (n < 10 ? '0' + n : n) + '.jpg'; }
   function show(n) {
@@ -24,8 +24,8 @@
     next.disabled = i === total;
     if (!seen[i]) {
       seen[i] = true;
-      window.dataLayer.push({ event: 'deck_slide_view', slide_number: i, deck_name: 'kosac' });
-      if (i === total) window.dataLayer.push({ event: 'deck_complete', deck_name: 'kosac' });
+      track('deck_slide_view', { slide_number: i, deck_name: 'kosac' });
+      if (i === total) track('deck_complete', { deck_name: 'kosac' });
     }
     // preload the next slide
     if (i < total) { var p = new Image(); p.src = src(i + 1); }

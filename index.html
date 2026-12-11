@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KMTLW8DD"></script>
+  <!-- Google tag (gtag.js): GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2XNXMTRTZ2"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'G-2XNXMTRTZ2');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Viktor Biryukov | 비르유코브 빅토르</title>
@@ -16,10 +18,6 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="chooser-page">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMTLW8DD"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
 
   <main class="chooser">
     <div class="chooser-box">
@@ -37,20 +35,19 @@
   </main>
 
   <script>
-    // Tell GA4 (through Tag Manager) which language was picked, then go to that version.
+    // Tell GA4 which language was picked, then go to that version.
     document.querySelectorAll('.chooser-option').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
         var href = a.getAttribute('href');
         var went = false;
         function go() { if (!went) { went = true; location.href = href; } }
-        window.dataLayer.push({
-          event: 'language_select',
-          language: a.dataset.language,
-          eventCallback: go,   // Tag Manager calls this once its tags have fired
-          eventTimeout: 1200
+        gtag('event', 'language_select', {
+          chosen_language: a.dataset.language,
+          event_callback: go,   // GA calls this once the event is sent
+          event_timeout: 1200
         });
-        setTimeout(go, 1500);  // safety net if Tag Manager is blocked
+        setTimeout(go, 1500);  // safety net if GA is blocked
       });
     });
   </script>

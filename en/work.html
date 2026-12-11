@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script>window.dataLayer = window.dataLayer || []; dataLayer.push({site_language: 'en'});</script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KMTLW8DD"></script>
+  <!-- Google tag (gtag.js): GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2XNXMTRTZ2"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('config', 'G-2XNXMTRTZ2', { site_language: 'en' });
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Work | Viktor Biryukov</title>
@@ -16,17 +17,13 @@
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KMTLW8DD"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
 
   <nav>
     <div class="wrap">
       <a href="index.html" class="logo">Viktor Biryukov</a>
       <div class="right">
         <div class="links"><a href="about.html">About</a><a href="work.html" class="active">Work</a><a href="contact.html">Contact</a></div>
-        <div class="lang" aria-label="Language"><span>EN</span><a href="../ko/work.html" hreflang="ko" id="lang-ko" onclick="dataLayer.push({event: 'language_switch', language: 'ko'})">한국어</a></div>
+        <div class="lang" aria-label="Language"><span>EN</span><a href="../ko/work.html" hreflang="ko" id="lang-ko" onclick="gtag('event', 'language_switch', { chosen_language: 'ko' })">한국어</a></div>
       </div>
     </div>
   </nav>
