@@ -148,3 +148,15 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
 .chooser-option strong { display: block; font-size: 1.35rem; margin-bottom: 4px; }
 .chooser-option span { color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 480px) { .chooser-options { grid-template-columns: 1fr; } }
+
+/* Expandable project cards */
+details.project { padding: 0; }
+details.project > summary { list-style: none; cursor: pointer; padding: 24px; display: block; }
+details.project > summary::-webkit-details-marker { display: none; }
+details.project > summary:hover h3 { color: var(--accent); }
+details.project .more { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 0.92rem; color: var(--accent); }
+details.project .more::after { content: attr(data-more) " ▾"; }
+details.project[open] .more::after { content: attr(data-less) " ▴"; }
+details.project .project-body { padding: 0 24px 24px; border-top: 1px solid var(--line); }
+details.project .project-body > p:first-child { margin-top: 18px; }
+section:has(> details.project) { padding: 8px 0; }
