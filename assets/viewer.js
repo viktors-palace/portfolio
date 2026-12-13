@@ -11,7 +11,10 @@
   var next = v.querySelector('.deck-next');
   var i = 1;
   var seen = {1: true};
-  function track(name, params) { if (typeof gtag === 'function') gtag('event', name, params); }
+  function track(name, params) {
+    params.site_language = document.documentElement.lang || 'en';
+    if (typeof gtag === 'function') gtag('event', name, params);
+  }
 
   function src(n) { return base + 's-' + (n < 10 ? '0' + n : n) + '.jpg'; }
   function show(n) {
